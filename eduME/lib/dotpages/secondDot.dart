@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class InputPage extends StatelessWidget {
-  const InputPage({super.key});
+class SecondDot extends StatelessWidget {
+  const SecondDot({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +16,7 @@ class InputPage extends StatelessWidget {
 
             Expanded(
               child: Text(
-                "Learn from the best",
+                "Download and watch anytime",
                 style: TextStyle(
                   fontSize: size.width * 0.06,
                   fontWeight: FontWeight.bold,
@@ -36,7 +36,7 @@ class InputPage extends StatelessWidget {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(12),
                   child: Image.asset(
-                    "assets/images/girl1.jpg",
+                    "assets/images/girl.jpg",
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -47,7 +47,7 @@ class InputPage extends StatelessWidget {
 
             Expanded(
               child: Text(
-                "Online classes taught by the world's best.\nGordon Ramsay, Stephen Curry, and more.",
+                "Download up to 10 digestible lessons that you \ncan watch offline and at any time.",
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: size.width * 0.04,
@@ -63,8 +63,8 @@ class InputPage extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  buildDot(true),
                   buildDot(false),
+                  buildDot(true),
                   buildDot(false),
                 ],
               ),
@@ -85,7 +85,9 @@ class InputPage extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.pushNamed(context,'/thirdDot');
+                    },
                     child: Text(
                       "Skip",
                       style: TextStyle(

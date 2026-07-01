@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class InputPage extends StatelessWidget {
-  const InputPage({super.key});
+class FirstDot extends StatelessWidget {
+  const FirstDot({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -85,7 +85,11 @@ SizedBox(height: 10,),
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    onPressed: () {},
+                    onPressed: (
+
+                        ) {
+                      Navigator.pushNamed(context,'/secondDot');
+                    },
                     child: Text(
                       "Skip",
                       style: TextStyle(

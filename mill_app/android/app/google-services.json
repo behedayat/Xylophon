@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "234784487181",
+    "project_id": "millapp-d33c8",
+    "storage_bucket": "millapp-d33c8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:234784487181:android:ed1aca4d237728351ce244",
+        "android_client_info": {
+          "package_name": "com.example.mill_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDuiZZGO0Y_KT4rFB9HvlyDzJiREj59y54"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

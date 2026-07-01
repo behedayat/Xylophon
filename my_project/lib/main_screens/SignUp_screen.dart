@@ -1,175 +1,113 @@
-import 'package:MillApp/components/constant.dart';
 import 'package:flutter/material.dart';
-import 'package:rflutter_alert/rflutter_alert.dart';
-import 'package:MillApp/main_screens/Profile.dart';
-import '../widgets/SignUpContainer.dart';
-import 'package:MillApp/widgets/TextField.dart';
+import 'package:MillApp/components/constant.dart';
 
-import '../main.dart';
+class SignUpScreen extends StatelessWidget {
+  const SignUpScreen({super.key});
 
-void main() {
-  runApp(const SignUp());
-}
-
-class SignUp extends StatelessWidget {
-  const SignUp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'SignUp page',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: const MyHomePage(title: 'SignUp page'),
-    );
-  }
-}
-
-class MyHomePage extends StatefulWidget {
-  final String title;
-
-  const MyHomePage({super.key, required this.title});
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-
-   bool hidePassword=true;
-   _onAlertButtonPressed(context) {
-     Alert(
-       context: context,
-
-
-       content: Column(children: [
-         Text( "Congratulations" ,style: TextStyle(fontSize: 25,fontWeight: FontWeight.bold),),
-
-SizedBox(height: 15,)
-       ],),
-
-       buttons: [
-
-         DialogButton(
-           color: Colors.blue,
-           child: Text(
-             "Continue",
-             style: TextStyle(color: Colors.black, fontSize: 18,fontWeight: FontWeight.bold
-             ),
-           ),
-           onPressed: () {
-             Navigator.of(context,rootNavigator: true).pop();
-             Navigator.push(
-               context,
-               MaterialPageRoute(builder: (context) => Profile(),),
-             );
-           },
-         ),
-       ],
-     ).show();
-   }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
-      body: SafeArea(
-        child: Stack(
-          children: [
-
-            Container(
-              width: double.infinity,
-              height: double.infinity,
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    kBrightOrange,
-                  kDarkOrange,
-                  ],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-              ),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [kBrightOrange, Colors.white],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
+        child: Center(
+          child: Container(
+            width: 360,
+            padding: const EdgeInsets.all(25),
+            decoration: BoxDecoration(
+              color: Colors.white.withOpacity(0.8),
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.1),
+                  blurRadius: 20,
+                  offset: const Offset(0, 10),
+                )
+              ],
             ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
 
-
-            Center(
-              child: Container(
-                width: 400,
-                height: 600,
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.3),
-                  borderRadius: BorderRadius.circular(25),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.2),
-                      blurRadius: 15,
-                      offset: const Offset(0, 8),
-                    ),
-                  ],
+                const Icon(
+                  Icons.car_rental,
+                  size: 60,
+                  color: kDarkOrange,
                 ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Center(
-                      child: Text(
-                        "SignUp to MillApp",
-                        style: TextStyle(fontSize: 30,color: Colors.white,fontWeight: FontWeight.bold),
 
-                      ),
-                    ),
-                    SizedBox(height: 40,),
-                    Center(
-                      child: textField(
-                        icon:Icons.person,
-                        label:"UserName",
+                const SizedBox(height: 10),
 
-                      ),                    ),
-
-                    SizedBox(height: 30,),
-                    Center(
-                      child: textField(label: "Email",icon: Icons.email,)
-                    ),
-                    SizedBox(height: 20,),
-                    Center(
-                      child: TextField(
-                        obscureText: true,
-                        cursorColor: Colors.white,
-                        obscuringCharacter: "*",
-                        style: TextStyle(color: Colors.white ),
-                        decoration: InputDecoration(
-                          icon: Icon(Icons.lock,color: Colors.white,),
-                          hintText: "Password",
-                          hintStyle: TextStyle(color: Colors.white),
-                          label: Text("Password",style :TextStyle(color: Colors.white),),
-                          suffixIcon: IconButton(onPressed: (){
-                            setState(() {
-                              hidePassword = !hidePassword;
-                            });
-                          }, icon:Icon(hidePassword ?Icons.visibility:Icons.visibility_off))
-
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: 80,),
-                    GestureDetector(
-                      onTap: (){
-                        setState(() {
-                          _onAlertButtonPressed(context);
-                        });
-                      },
-                      child: SignUpContainer(),
-                    ),
-
-
-
-                  ],
+                const Text(
+                  "CREATE ACCOUNT",
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black87,
+                  ),
                 ),
-              ),
+
+                const SizedBox(height: 20),
+
+                _field(Icons.person, "Full Name"),
+                const SizedBox(height: 12),
+                _field(Icons.email, "Email"),
+                const SizedBox(height: 12),
+                _field(Icons.lock, "Password", obscure: true),
+
+                const SizedBox(height: 25),
+
+                _button(),
+
+              ],
             ),
-          ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _field(IconData icon, String hint, {bool obscure = false}) {
+    return TextField(
+      obscureText: obscure,
+      decoration: InputDecoration(
+        prefixIcon: Icon(icon, color: kDarkOrange),
+        hintText: hint,
+        filled: true,
+        fillColor: Colors.grey.shade100,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+      ),
+    );
+  }
+
+  Widget _button() {
+    return Container(
+      height: 45,
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: kDarkOrange,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: kDarkOrange.withOpacity(0.3),
+            blurRadius: 15,
+            offset: const Offset(0, 8),
+          )
+        ],
+      ),
+      child: const Center(
+        child: Text(
+          "REGISTER",
+          style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
         ),
       ),
     );

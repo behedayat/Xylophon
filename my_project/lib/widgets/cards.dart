@@ -1,32 +1,35 @@
 import 'package:flutter/material.dart';
-import 'package:MillApp/main.dart';
-import 'package:MillApp/constant.dart';
+
 class Cards extends StatelessWidget {
   final IconData? icon;
-  final String? text;
-  final Color? color;
-  const Cards({this.icon,this.text,this.color});
+  final String text;
+  final Color color;
+  final Function(BuildContext)? onTap;
 
+  const Cards({
+    super.key,
+    this.icon,
+    required this.text,
+    required this.color,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: kWidthContainer,
-      height: kHeightContainer,
-
-      decoration: BoxDecoration(
-
+    return GestureDetector(
+      onTap: () => onTap?.call(context),
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 5),
+        padding: const EdgeInsets.all(15),
         color: color,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(
-
-        children: [
-          SizedBox(width: 30,),
-          Icon(icon,color: Colors.white,),
-          SizedBox(width: 70,),
-          Center(child: Text(text!,style: TextStyle(color: Colors.white),)),
-        ],
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (icon != null) Icon(icon, color: Colors.white),
+            const SizedBox(width: 10),
+            Text(text, style: const TextStyle(color: Colors.white)),
+          ],
+        ),
       ),
     );
   }
