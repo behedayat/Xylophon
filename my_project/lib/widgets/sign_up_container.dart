@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:MillApp/constant.dart';
+import 'package:MillApp/components/constant.dart';
 
 class SignUpContainer extends StatelessWidget {
   const SignUpContainer({super.key});

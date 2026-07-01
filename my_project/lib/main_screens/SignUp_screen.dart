@@ -1,11 +1,11 @@
-import 'package:MillApp/constant.dart';
+import 'package:MillApp/components/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:rflutter_alert/rflutter_alert.dart';
-import 'package:MillApp/Profile.dart';
-import 'SignUpContainer.dart';
-import 'package:MillApp/TextField.dart';
+import 'package:MillApp/main_screens/Profile.dart';
+import '../widgets/SignUpContainer.dart';
+import 'package:MillApp/widgets/TextField.dart';
 
-import 'main.dart';
+import '../main.dart';
 
 void main() {
   runApp(const SignUp());

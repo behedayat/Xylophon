@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:MillApp/main.dart';
-import 'package:MillApp/SignUp.dart';
+import 'package:MillApp/main_screens/SignUp_screen.dart';
 class textField extends StatelessWidget {
   final IconData? icon;
   final String label;
@@ -14,11 +14,11 @@ class textField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return textField(
-      //  obscureText: true,
+
       cursorColor: Colors.white,
       style: TextStyle(color: Colors.white ),
       decoration: InputDecoration(
-        //border: InputBorder.none,
+
         icon: Icon(icon,color: Colors.white,),
         hintText: label,
         hintStyle: TextStyle(color: Colors.white),

@@ -1,16 +1,14 @@
-import 'package:flutter/material.dart' hide TextField;
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:MillApp/SignUp.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:MillApp/main_screens/SignUp.dart';
 import 'package:rflutter_alert/rflutter_alert.dart';
-import 'Cards.dart';
-import 'constant.dart';
-import 'package:MillApp/TextField.dart';
-import 'package:MillApp/SignUpContainer.dart';
-
+import '../widgets/Cards.dart';
+import '../components/constant.dart';
+import 'package:MillApp/widgets/TextField.dart';
+import 'package:MillApp/widgets/SignUpContainer.dart';
 void main() {
   runApp(const MyApp());
 }
-
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -132,8 +130,8 @@ mainAxisAlignment: MainAxisAlignment.center,
                       },
                       child: Center(
                         child: Cards(
-                          text: "Containue",
-                            color: kWhiteColor.withOpacity(0.4),),
+                          text: "Continue",
+                            color: kWhiteColor.withOpacity(0.4), icon: null,),
                       ),
 
                         ),
@@ -149,13 +147,13 @@ mainAxisAlignment: MainAxisAlignment.center,
                     SizedBox(height: 30,),
 
                     Cards(
-                      icon: FontAwesomeIcons.google,
+                        icon: Icons.g_mobiledata,
                       text: "Continue with Google",
                       color: kBlueColor,
                     ),
                     SizedBox(height: 10,),
                     Cards(
-                      icon: FontAwesomeIcons.apple,
+                      icon: Icons.apple,
                       text: "Continue with Apple",
                       color: kBlueColor,
                     ),
